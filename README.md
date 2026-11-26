@@ -2,7 +2,6 @@
 
 ## AI-Powered Career Assistant for Smart Job Search, Resume Optimization & Application Management
 
-![CareerPilot AI Banner](./assets/banner.png)
 
 ---
 
