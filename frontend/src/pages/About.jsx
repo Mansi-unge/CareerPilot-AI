@@ -364,35 +364,6 @@ function WhatCareerPilotBringsTogether() {
   );
 }
 
-function AboutCTA() {
-  return (
-    <section className="bg-neutral-950 px-5 py-20 text-white sm:px-8 sm:py-14">
-      <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl">
-          <p className="mb-4 text-lg font-semibold uppercase tracking-[0.16em] text-emerald-300">
-            Your next step starts here
-          </p>
-
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Take a more organized approach to your career journey.
-          </h2>
-
-          <p className="mt-5 leading-7 text-neutral-300">
-            Explore what CareerPilot can help you bring together.
-          </p>
-
-          <Link
-            to="/features"
-            className="mt-8 inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:bg-emerald-100"
-          >
-            Explore CareerPilot
-            <ArrowUpRight size={16} className="ml-2" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export default function About() {
   const pageRef = useRef(null);
@@ -409,7 +380,6 @@ export default function About() {
         <MissionVision />
         <ProductPhilosophy />
         <WhatCareerPilotBringsTogether />
-        <AboutCTA />
       </main>
 
       <Footer />

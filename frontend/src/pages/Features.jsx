@@ -384,31 +384,6 @@ export default function Features() {
         </div>
 
         <FeatureDetails />
-
-        <section className="bg-neutral-950 px-5 py-20 text-white sm:px-8 sm:py-14">
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-2xl">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-emerald-300">
-                Take the next step
-              </p>
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                Make your next career move with more clarity.
-              </h2>
-              <p className="mt-5 leading-7 text-neutral-300">
-                Bring your career preparation and job search into one place
-                with CareerPilot.
-              </p>
-
-              <Link
-                to="/register"
-                className="mt-8 inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-950 transition hover:bg-emerald-100"
-              >
-                Get started
-                <ArrowUpRight size={16} className="ml-2" />
-              </Link>
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer />

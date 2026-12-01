@@ -1,12 +1,12 @@
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function useScrollReveal(rootRef) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = rootRef.current;
 
     if (!root) return;
@@ -20,45 +20,58 @@ export default function useScrollReveal(rootRef) {
     const ctx = gsap.context(() => {
 
       // Hero entrance
-      gsap.fromTo(
-        ".hero-item",
-        {
-          y: 24,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.75,
-          stagger: 0.12,
-          ease: "power3.out",
-          clearProps: "all",
-        }
-      );
+      const heroItems = gsap.utils.toArray(".hero-item");
 
-      // Dashboard preview
-      gsap.fromTo(
-        ".hero-preview",
-        {
-          y: 35,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          delay: 0.35,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".hero-preview",
-            start: "top 90%",
-            once: true,
+      if (heroItems.length) {
+        gsap.fromTo(
+          heroItems,
+          {
+            y: 24,
+            opacity: 0,
           },
-        }
-      );
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.12,
+            ease: "power3.out",
+            clearProps: "all",
+          }
+        );
+      }
+
+      // Hero preview
+      const heroPreview = root.querySelector(".hero-preview");
+
+      if (heroPreview) {
+        gsap.fromTo(
+          heroPreview,
+          {
+            y: 35,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            delay: 0.35,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: heroPreview,
+              start: "top 90%",
+              once: true,
+            },
+          }
+        );
+      }
 
       // Standard section reveals
-      gsap.utils.toArray(".scroll-reveal").forEach((element) => {
+      const revealElements = gsap.utils.toArray(
+        ".scroll-reveal",
+        root
+      );
+
+      revealElements.forEach((element) => {
         gsap.fromTo(
           element,
           {
@@ -79,26 +92,61 @@ export default function useScrollReveal(rootRef) {
         );
       });
 
-      // Feature card stagger
-      gsap.fromTo(
+      // Feature cards
+      const featureCards = gsap.utils.toArray(
         ".feature-card",
-        {
-          y: 25,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ".feature-card",
-            start: "top 85%",
-            once: true,
-          },
-        }
+        root
       );
+
+      if (featureCards.length) {
+        gsap.fromTo(
+          featureCards,
+          {
+            y: 25,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: featureCards[0],
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      // About cards
+      const aboutCards = gsap.utils.toArray(
+        ".about-card",
+        root
+      );
+
+      if (aboutCards.length) {
+        gsap.fromTo(
+          aboutCards,
+          {
+            y: 25,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: aboutCards[0],
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      }
 
     }, root);
 

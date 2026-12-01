@@ -9,7 +9,6 @@ import ValueProposition from "../components/home/ValueProposition";
 import FeaturesSection from "../components/home/FeaturesSection";
 import HowItWorks from "../components/home/HowItWorks";
 import BenefitsSection from "../components/home/BenefitsSection";
-import FinalCTA from "../components/home/FinalCTA";
 
 import useScrollReveal from "../components/animations/useScrollReveal";
 
@@ -28,7 +27,6 @@ export default function Home() {
         <FeaturesSection />
         <HowItWorks />
         <BenefitsSection />
-        <FinalCTA />
       </main>
 
       <Footer />
